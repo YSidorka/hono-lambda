@@ -1,0 +1,27 @@
+{
+  "name": "telemetry-upload-manager",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc",
+
+    "build:lambda": "esbuild --bundle --outfile=./dist/lambda.js --platform=node --target=node24 ./src/lambda.ts",
+    "zip:lambda": "zip -j lambda.zip dist/index.js",
+    "update:lambda": "aws lambda update-function-code --zip-file fileb://lambda.zip --function-name hello",
+    "deploy:lambda": "run-s build:lambda zip:lambda update:lambda",
+
+    "start": "node dist/server.js"
+  },
+  "dependencies": {
+    "@hono/aws-lambda": "^1.0.4",
+    "hono": "^4.13.28"
+  },
+  "devDependencies": {
+    "@hono/node-server": "^2.2.0",
+    "@types/node": "^26.6.12",
+    "esbuild": "^0.28.2",
+    "npm-run-all2": "^9.1.0",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2"
+  }
+}
